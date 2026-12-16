@@ -12,7 +12,7 @@ Create diagrams as self-contained HTML files with inline SVG and an editorial de
 
 Fifty-four visual types. Semantic patterns describe behavior; type references describe layout.
 
-**Two script locations.** Twelve helpers ship *inside* this skill, and their commands say "from the installed skill directory": `self_check.py`, `verify_geometry.py`, `verify_problem_investigation.py`, `export_svg.py`, `export_png.py`, `export_pdf.py`, `report_issue.py`, `drawio_extract.py`, `mermaid_extract.py`, `excalidraw_extract.py`, `plantuml_extract.py`, and `mcp_server.py`, all under `scripts/`. Other helpers a reference names — the per-type `verify-*` checkers, their `test-verify-*` suites, and the `lint-*` and `build-*` helpers — live only in the **repository checkout**. Never type a bare one of those paths from a skill directory.
+Twelve helpers ship inside this skill under `scripts/` and run "from the installed skill directory"; the per-type `verify-*`, `test-verify-*`, `lint-*` and `build-*` helpers are maintainer-only (repository checkout) and are never run from a skill directory. List and details: [`references/script-locations.md`](references/script-locations.md).
 
 ---
 
@@ -160,25 +160,7 @@ Before rendering, state the plan in one short message: the chosen visual type (a
 
 ## 4. Universal Anti-patterns
 
-These mark "AI slop" schematics of any type:
-
-| Anti-pattern | Why it fails |
-|---|---|
-| Dark mode + cyan/purple glow | Looks "technical" without design decisions |
-| JetBrains Mono as blanket "dev" font | Mono is for *technical* content — ports, commands, URLs. Names go in Geist sans. |
-| Identical boxes for every node | Erases hierarchy |
-| Legend floating inside the diagram area | Collides with nodes |
-| Arrow labels with no masking rect | Bleeds through the line |
-| Vertical `writing-mode` text on arrows | Unreadable |
-| 3 equal-width summary cards as default | Generic grid — vary widths |
-| Shadow on any element | Shadows are out. Borders are in. |
-| `rounded-2xl` on boxes | Max radius 6–10px or none |
-| Coral on every "important" node | Coral is 1–2 editorial accents, not a signaling system |
-| Hidden-by-default disclosure (hover or `:target` panels) | The default, no-interaction frame must carry every fact; PNG export, print, and embeds capture only that frame (nested `<title>` excepted — see [animation.md](references/animation.md)) |
-| Reproducing Mermaid's renderer layout | Imports automatic spacing and routing instead of making an editorial layout |
-| Any breach of the six §6 connector rules | Automatic fail: diagonal slants, labels touching their stroke, masks clipped by a later node, overlapping paths, shared attach points, transit behind a non-endpoint box |
-
-Type-specific anti-patterns live in each type reference linked in the guide.
+The universal anti-pattern table (dark mode with glow, blanket mono fonts, identical boxes, shadows, accent on every node, hidden-by-default disclosure, any breach of the six §6 connector rules) is in [`references/design-rules.md`](references/design-rules.md); read it before drawing. Type-specific anti-patterns live in each type reference.
 
 ---
 
@@ -190,43 +172,13 @@ Type-specific anti-patterns live in each type reference linked in the guide.
 
 Type-reference snippets write roles as placeholders: `{ink}`, `{ink @ 0.40}` for a role at an opacity, and `{node-name}`, `{sublabel}`, `{eyebrow}`, `{arrow-label}`, `{title}`, `{callout}` for fonts. Resolve every placeholder against `style-guide.md` before emitting.
 
-### Semantic roles (at a glance)
-
-| Role | Purpose |
-|---|---|
-| `paper`, `paper-2` | Page bg and container bg |
-| `ink` | Primary text / stroke |
-| `muted`, `soft` | Secondary text, default arrows, sublabels |
-| `rule`, `rule-solid` | Hairline borders |
-| `accent`, `accent-tint` | 1–2 focal elements per diagram |
-| `link` | HTTP/API calls, external arrows |
-
-**Focal rule:** `accent` goes on 1–2 elements max. Everything else is `ink` / `muted` / `soft`. If you're tempted to accent 4 things, you haven't decided what's focal yet.
-
-**Node treatments** (focal, backend/API/step, store/state, external/cloud, input/user, optional/async, security/boundary): fill and stroke per [style-guide.md § Node type → treatment](references/style-guide.md#node-type--treatment).
-
-**Typography:** Instrument Serif for the H1 title and italic callouts, Geist sans 600 for node names, Geist Mono for sublabels, eyebrows, and arrow labels. Sizes, weights, and the font `<link>`: [style-guide.md § Typography](references/style-guide.md#typography); per-preset type ramp: [output-spec.md](references/output-spec.md). When the user asks for offline output, system fonts, or no Google Fonts, follow [style-guide.md § Font source](references/style-guide.md#font-source).
-
-**Non-Latin labels** — extend the family: [Korean](references/style-guide.md#korean-labels), [Chinese](references/style-guide.md#traditional-chinese-labels), [Cyrillic](references/style-guide.md#cyrillic-labels).
-
-**Mono is for technical content only** — never as a blanket "dev" font, and never JetBrains Mono.
+Semantic roles, the focal rule, node treatments and typography: [`references/design-rules.md`](references/design-rules.md). `accent` goes on 1–2 elements per diagram; roles resolve against the effective style guide.
 
 ---
 
 ## 6. Core SVG Primitives
 
-Universal building blocks. Type-specialized primitives (lifeline, activation bar, region) live in the relevant type reference linked in the guide. Optional primitives:
-
-- Editorial callouts → [primitive-annotation.md](references/primitive-annotation.md)
-- Hand-drawn variant → [primitive-sketchy.md](references/primitive-sketchy.md)
-- Icon set (laptop, server, DB, K8s, Docker, AWS, …) → [primitive-icons.md](references/primitive-icons.md). Browse the gallery at [`assets/icons.html`](assets/icons.html).
-- Terminal / CLI-window variant → [primitive-terminal.md](references/primitive-terminal.md)
-- Optional explanatory motion → [animation.md](references/animation.md)
-
-Exact markup (background, dotted paper, markers, node box, arrow label, legend) and the long form of each connector rule: [`references/primitives-core.md`](references/primitives-core.md). The static templates (`template.html`, `template-dark.html`, `template-full.html`) already define the background and the `arrow`, `arrow-accent`, and `arrow-link` markers; `template-motion.html` defines only its own prefixed marker, so add the others from primitives-core.md when a motion diagram needs them.
-
-- **Arrows:** `muted` by default, `accent` for the headline path, `link` for HTTP/API and external calls, dashed `5,4` for optional, passive, return, or async. Draw arrows before boxes so lines sit behind nodes.
-- **Node box:** an opaque paper mask rect, then the styled box at `rx=6`, a rectangular type tag at `rx=2` (not a pill), the name in Geist 600, and a Geist Mono sublabel.
+Optional primitives (annotation, sketchy, icons, terminal, animation), the exact markup, and the arrow and node-box specs: [`references/design-rules.md`](references/design-rules.md) and [`references/primitives-core.md`](references/primitives-core.md). Draw arrows before boxes.
 
 ### Mandatory connector rules
 
@@ -263,7 +215,7 @@ If you exceed, split into two diagrams (overview + detail).
 
 ## 8. Summary Card Pattern
 
-Don't use 3 identical generic cards. Vary the treatment: column widths such as `1.1fr 1fr 0.9fr`, a white background with a 1px hairline border and 6px radius, no `box-shadow`. Markup and the card-dot variants: [layout-budget.md § Summary Card Pattern](references/layout-budget.md#summary-card-pattern).
+Vary the cards: [`references/layout-budget.md`](references/layout-budget.md#summary-card-pattern) and [`references/design-rules.md`](references/design-rules.md).
 
 ---
 
@@ -320,8 +272,8 @@ Variants (minimal light, minimal dark, full editorial, sketchy, terminal, intera
 2. If behavior is load-bearing, choose a semantic pattern; then load the matching type reference linked in the visual-type guide.
 3. Replace the eyebrow, h1, and SVG body. Replace `[diagram-slug]` with the file slug and fill `<title>` / `<desc>`.
 4. If motion is requested, load `animation.md`; for exploration copy only the exploration controller; ordinary static diagrams use no script.
-5. Check, then fix from the messages. From this skill's directory, run `python3 scripts/self_check.py <file>` and `python3 scripts/verify_geometry.py <file>`. Each finding names the parts by their labels, gives the measured overlap or distance in px, and says what to move where, for example `'API' (line 41) and 'Cache' overlap by 12x64px - move 'Cache' right 36px (to x=284)`. Apply each fix as written (move the box's text and its connectors with it), then run both again until they report nothing. You do not need the picture for this step.
-6. Render and look. From this skill's directory, run `python3 scripts/export_png.py <file> <scratch-dir>/preview.png 1` into a temporary folder (scale `1`, so the preview is judged at real size), not beside the deliverable: this preview is not an export. Open the PNG and look for these defects: clipped or overlapping text; a label that sits away from its own connector; a connector crossing a box it does not attach to, or ending in empty space; stacked or converging connectors; uneven gaps between peers; a dense cluster beside an empty band; content cut at the viewBox edge; text too small to read at 100%. Name at least one defect, or say for each item why it does not apply; anything you would have to explain apologetically is a defect. Fix by restructuring before nudging coordinates: change the flow direction, regroup, shorten labels, merge parallel edges. Re-render after fixes, at most twice; when the image is ambiguous about geometry, trust `scripts/verify_geometry.py` over your eyes. If Playwright or its browser is missing, skip the step and write "automated checks passed; not visually reviewed" in your report.
+5. Check, then fix from the messages: from this skill's directory run `python3 scripts/self_check.py <file>` and `python3 scripts/verify_geometry.py <file>` until both report nothing.
+6. Render and look: preview PNG into a temporary folder and name at least one defect (procedure for steps 5 and 6: [`references/templates-variants.md`](references/templates-variants.md#steps-5-and-6-check-and-render)).
 7. Run the §9 taste gate.
 
 ---
