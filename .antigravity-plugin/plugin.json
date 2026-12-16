@@ -11,5 +11,6 @@
   "homepage": "https://github.com/sieener/diagram-design",
   "repository": "https://github.com/sieener/diagram-design",
   "license": "MIT",
+  "logo": "assets/logo.svg",
   "skills": ["./skills/diagram-design"]
 }
