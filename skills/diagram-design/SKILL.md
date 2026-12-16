@@ -16,23 +16,23 @@ Fifty-four visual types. Semantic patterns describe behavior; type references de
 
 ---
 
-## 0. First-time setup — style guide gate
+## 0. Style resolution and the one-time gate
 
-**Before generating your first diagram in a new project, verify the style guide has been customized.**
+Resolve the effective style guide for every diagram, in this order (full rules, failures and verbs in [`references/profiles.md`](references/profiles.md)):
 
-Do not silently ship default-skinned diagrams into a branded project.
+1. the project's `.diagram-design` marker → its profile in `~/.diagram-design/profiles/`;
+2. else the personal default, `~/.diagram-design/default-profile` (a slug) → its profile;
+3. else the shipped [`references/style-guide.md`](references/style-guide.md).
 
-First resolve any project `.diagram-design` marker per [`references/profiles.md`](references/profiles.md); a successfully resolved marker selects its profile and bypasses this gate. That reference owns failures, the protected default, and save behavior.
+The installed `style-guide.md` is read-only shipped defaults, never written or edited: the install is replaced on every update and is read-only in Antigravity. A brand lives in a profile.
 
-Open [`references/style-guide.md`](references/style-guide.md) and check the default tokens. If they are still the shipped defaults (paper `#f5f5f5`, ink `#2d3142`, accent `#bf4520`), **pause and ask the user**:
+**The gate.** Only when neither a marker nor a personal default exists, **pause and ask the user** once for this machine, not per project:
 
-> *"This is your first diagram in this project and the style guide is still default. Customize now? Options: (a) website URL, (b) installed skill, (c) local folder/design-system, (d) paste tokens, (e) keep default, (f) load saved profile or shipped preset (blueprint, mono-print, graphite)."*
+> *"No diagram style is set up on this machine yet, so diagrams would use the shipped default skin. Customize now? Options: (a) website URL, (b) installed skill, (c) local folder/design-system, (d) paste tokens, (e) keep default, (f) load saved profile or shipped preset (blueprint, mono-print, graphite)."*
 
-Then branch per the matching section of [`references/onboarding.md`](references/onboarding.md); for **(f)** follow [`references/profiles.md`](references/profiles.md).
+Branch per the matching section of [`references/onboarding.md`](references/onboarding.md); for **(f)** follow `load` in [`references/profiles.md`](references/profiles.md). Each answer ends by writing the personal default (or the project marker), so the gate does not ask again.
 
-**Unattended runs** (no user can answer during the run: an autonomous session, batch pipeline, or scheduled agent): do not stall on the question. Take **(e)** without writing a marker or editing `style-guide.md`, and state beside the deliverable that it uses the shipped default skin and can be restyled on request. Never ship it silently. If a user can answer, ask. See [`references/onboarding.md`](references/onboarding.md#unattended-runs).
-
-**Once the style guide has been customized** (or the user explicitly chose default), skip this gate on later runs. A leading profile header names the copied-in active profile. Without a header, any semantic-role value or typography family differing from shipped defaults means **custom-unsaved**: skip the gate and offer to save it as a profile. All-default tokens with no marker/header trigger the gate. After onboarding, offer to save as a named client profile per `references/profiles.md`.
+**Unattended runs** (no user can answer: an autonomous session, batch pipeline, or scheduled agent): do not stall. Take **(e)** without writing any file, and state beside the deliverable that it uses the shipped default skin and can be restyled on request. Never ship it silently. See [`references/onboarding.md`](references/onboarding.md#unattended-runs).
 
 ---
 
@@ -184,9 +184,9 @@ Type-specific anti-patterns live in each type reference linked in the guide.
 
 ## 5. Design System
 
-**The design system is skinnable.** [`references/style-guide.md`](references/style-guide.md) is the single source of truth for colors, typography, tokens, and the default palette; this file names semantic roles (`paper`, `ink`, `muted`, `accent`, `link`, …). To apply a brand, edit `style-guide.md` or run the URL-based flow in [`references/onboarding.md`](references/onboarding.md). Shipped presets `blueprint`, `mono-print`, and `graphite` load like named profiles; see [`references/profiles.md`](references/profiles.md).
+**The design system is skinnable.** [`references/style-guide.md`](references/style-guide.md) is the single source of truth for colors, typography, tokens, and the default palette; this file names semantic roles (`paper`, `ink`, `muted`, `accent`, `link`, …). To apply a brand, run the flow in [`references/onboarding.md`](references/onboarding.md), which saves a profile; never edit `style-guide.md`, which is the shipped read-only defaults. Wherever a reference says `style-guide.md`, it means the effective style guide (§0). Shipped presets `blueprint`, `mono-print`, and `graphite` load like named profiles; see [`references/profiles.md`](references/profiles.md).
 
-> When specs below or in type references mention "ink", "accent", "muted", etc., look up the current hex value in `style-guide.md`.
+> When specs below or in type references mention "ink", "accent", "muted", etc., look up the current hex value in the effective style guide.
 
 Type-reference snippets write roles as placeholders: `{ink}`, `{ink @ 0.40}` for a role at an opacity, and `{node-name}`, `{sublabel}`, `{eyebrow}`, `{arrow-label}`, `{title}`, `{callout}` for fonts. Resolve every placeholder against `style-guide.md` before emitting.
 

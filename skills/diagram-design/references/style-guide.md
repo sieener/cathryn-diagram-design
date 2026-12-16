@@ -1,8 +1,8 @@
 # Style Guide
 
-**The single source of truth for colors, typography, and tokens.** Every diagram draws from this — not from hex values inlined in other reference files. If you want to change the visual skin of Diagram Design, change this file.
+**The shipped defaults for colors, typography, and tokens. Read-only: never edit this file.** Every diagram draws from the effective style guide (a project marker's profile, else the personal default, else this file; see [`profiles.md`](profiles.md)), not from hex values inlined in other reference files. A brand goes in a profile under `~/.diagram-design/`, because this installed copy is replaced on every install and is read-only in some hosts.
 
-Default skin is a cool editorial palette — white-smoke paper, jet-black ink, burnt-tangerine accent, blue-slate muted. It's designed to look good out of the box; swap these values (or run [`onboarding.md`](onboarding.md)) and every new diagram inherits the new skin without touching any type-specific logic.
+Default skin is a cool editorial palette — white-smoke paper, jet-black ink, burnt-tangerine accent, blue-slate muted. It's designed to look good out of the box; a profile that swaps these values (made by [`onboarding.md`](onboarding.md)) gives every new diagram the new skin without touching any type-specific logic.
 
 To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
@@ -214,11 +214,11 @@ Semantic role combinations — reference these by name in type specs.
 
 ## Customizing the skin
 
-Four options:
+Never edit this file. Four options, each ending in a profile under `~/.diagram-design/profiles/`:
 
-1. **Run onboarding** — see [`onboarding.md`](onboarding.md). Drop a URL; the skill extracts the palette + fonts and rewrites this file.
-2. **Edit by hand** — change the hex values in the tables above. Run the pre-output taste gate afterward to verify the accent still reads as "focal" against the new paper color.
-3. **Brand handoff** — paste your existing design-token JSON into a new section here and map its tokens to the semantic roles above.
+1. **Run onboarding** — see [`onboarding.md`](onboarding.md). Drop a URL; the skill extracts the palette + fonts and saves them as a profile.
+2. **Hand-written tokens** — give the hex values; they are applied to a copy of these tables and saved as a profile. Run the pre-output taste gate afterward to verify the accent still reads as "focal" against the new paper color.
+3. **Brand handoff** — paste your existing design-token JSON; its tokens are mapped to the semantic roles above in a profile.
 4. **Client profiles** — save and switch named skins, or bind one to a project, using [`profiles.md`](profiles.md). Shipped presets `blueprint`, `mono-print`, and `graphite` load the same way.
 
 ### Constraints (don't break these)

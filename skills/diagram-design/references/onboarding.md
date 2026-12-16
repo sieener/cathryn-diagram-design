@@ -1,6 +1,6 @@
 # Onboarding — generate your skin from a design source
 
-**Goal:** point the skill at a design source — a website, an installed skill, or a local folder — and have it extract the palette + typography, then rewrite `style-guide.md` so every future diagram inherits that skin.
+**Goal:** point the skill at a design source — a website, an installed skill, or a local folder — and have it extract the palette + typography into a profile under `~/.diagram-design/profiles/`, so every future diagram inherits that skin. Onboarding never writes the installed `style-guide.md`: that file is the shipped defaults, replaced on every install and read-only in some hosts.
 
 Takes about 60 seconds.
 
@@ -23,11 +23,11 @@ Source you provide (URL / skill name / folder path)
       ↓
 [3] map to semantic roles (paper, ink, muted, accent, …)
       ↓
-[4] propose a style-guide.md diff
+[4] propose the diff against the shipped style guide
       ↓
-[5] write the diff (with your approval)
+[5] on your approval, save it as a profile
       ↓
-[6] offer to save as a named client profile
+[6] make it the personal default (every project) or this project's marker
       ↓
 [7] user verifies the output document
       ↓
@@ -36,8 +36,8 @@ future diagrams use verified tokens
 
 Gate-only choices use the same finish:
 
-- **(d) Manual:** accept the user's tokens, write them under a new `Custom tokens` section in `style-guide.md`, then offer to save a named profile.
-- **(e) Default:** proceed with the shipped skin. To persist that choice for this project, offer to write a `.diagram-design` marker containing exactly `profile: default`; write it only with explicit consent.
+- **(d) Manual:** apply the user's tokens to a copy of the shipped guide in memory, then save it as a profile (Step 5).
+- **(e) Default:** proceed with the shipped skin. Record the choice so the gate does not ask again on this machine: write `default` and a newline to `~/.diagram-design/default-profile`, or, to keep it to this project, a `.diagram-design` marker containing exactly `profile: default`; write either only with explicit consent.
 
 ---
 
@@ -47,7 +47,7 @@ A run is unattended when no user can answer during it: an autonomous session, a 
 
 1. Resolve any `.diagram-design` marker first, exactly as in an interactive run. A resolved marker bypasses the gate. Marker failures in `profiles.md` are not covered here: never substitute the default skin for a named profile; report the failure instead.
 2. If the gate would ask, take **(e) Default** without asking.
-3. Do not write a `.diagram-design` marker and do not edit `style-guide.md`. Both need explicit consent, which an unattended run cannot get.
+3. Do not write a `.diagram-design` marker, `~/.diagram-design/default-profile` or a profile. Each needs explicit consent, which an unattended run cannot get.
 4. State beside the deliverable (in the run's report, summary, or handoff message) that the diagrams use the shipped default skin and can be restyled on request. One statement covers a batch. Never ship the default skin silently.
 
 When a user can answer, the gate asks as usual. Being in a hurry, or a long run, does not make a run unattended.
@@ -155,7 +155,7 @@ If any check fails, propose an adjusted value and explain why.
 
 ## Step 4 — preview the diff
 
-Show the user what will change in `style-guide.md`. Only the tokens table — everything else stays the same.
+Show the user what will change against the shipped `style-guide.md`. Only the tokens table — everything else stays the same.
 
 ```diff
 -| `paper`  | `#f5f4ed` | `#1c1a17` |
@@ -182,9 +182,7 @@ The receipt is required when the user says “match this site,” “use their b
 
 ## Step 5 — apply
 
-Before overwriting a still-pristine guide, create the recoverable `default` snapshot if it does not exist, following [`profiles.md`](profiles.md). Retain the pre-diff body for that snapshot; never snapshot newly customized tokens as `default`.
-
-Write the new tokens to `style-guide.md`. Suggest running the `/regenerate-examples` flow (if it exists) or rebuilding one example to verify the new skin reads cleanly.
+Build the custom guide in memory: the shipped `style-guide.md` body with the approved tokens. Never write it into the install. Follow the `save` procedure in [`profiles.md`](profiles.md): ask for a slug and display name, write `~/.diagram-design/profiles/<slug>.md`, re-read it, then ask whether it is the personal default (used wherever a project has no marker) or this project's marker. Use the in-memory guide for the verification output below. Rebuild one example to verify the new skin reads cleanly.
 
 After onboarding, the user should:
 
@@ -356,7 +354,7 @@ Walk the tree; the leaf `value` fields are the colors, the path segments supply 
 
 ### Step 3 — map, validate, propose diff
 
-Same as the URL method: run contrast checks, show the full diff against current `style-guide.md`, and write only after the user approves.
+Same as the URL method: run contrast checks, show the full diff against the shipped `style-guide.md`, and save only after the user approves.
 
 ### When folder extraction is ambiguous
 
@@ -368,7 +366,7 @@ Same as the URL method: run contrast checks, show the full diff against current 
 
 ## Multiple clients? Save a profile
 
-After every onboarding method, offer to save the completed guide as a named client profile. Follow [`profiles.md`](profiles.md) for the canonical home-directory library, metadata header, strict slug validation, and project marker. A project with a `.diagram-design` marker reads its profile directly, so parallel client workspaces do not overwrite one shared working copy.
+Every onboarding method ends in a saved profile (Step 5). Follow [`profiles.md`](profiles.md) for the canonical home-directory library, metadata header, strict slug validation, personal default and project marker. A project with a `.diagram-design` marker reads its profile directly, so parallel client workspaces never share one file.
 
 ---
 

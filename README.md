@@ -395,7 +395,7 @@ Agent:   → fetches the homepage
          → maps detected values to semantic roles:
              paper, ink, muted, accent, link
          → shows a proposed diff
-         → writes your tokens to references/style-guide.md
+         → saves your tokens as a profile in ~/.diagram-design/profiles/
 You:     "yes, apply it"
 ```
 
@@ -430,13 +430,13 @@ By default a diagram loads Instrument Serif, Geist and Geist Mono from Google Fo
 
 ### Manual override
 
-Prefer to set tokens by hand? Open [`skills/diagram-design/references/style-guide.md`](skills/diagram-design/references/style-guide.md) and edit the table. Everything downstream reads from there: every diagram, the annotation primitive, and the gallery all use semantic role names (`accent`, not a hex value).
+Prefer to set tokens by hand? Give the skill the values; it applies them to a copy of [`style-guide.md`](skills/diagram-design/references/style-guide.md) (the read-only shipped defaults) and saves a profile. Everything downstream reads the effective style guide: every diagram, the annotation primitive, and the gallery all use semantic role names (`accent`, not a hex value).
 
 ### First-run gate
 
-The skill won't silently ship default-skinned diagrams into a branded project. On first use in a new project, it checks if `style-guide.md` has been customized. If not, it pauses and asks:
+The skill won't silently ship default-skinned diagrams into a branded project. It uses the project's `.diagram-design` marker, else your personal default profile (`~/.diagram-design/default-profile`), else the shipped defaults. When neither marker nor personal default exists, it pauses once per machine and asks:
 
-> *"This is your first diagram in this project. The style guide is still at the default. Want to run onboarding, paste tokens manually, or proceed with default?"*
+> *"No diagram style is set up on this machine yet. Want to run onboarding, paste tokens manually, or proceed with default?"*
 
 See [`skills/diagram-design/references/onboarding.md`](skills/diagram-design/references/onboarding.md) for the full spec.
 
