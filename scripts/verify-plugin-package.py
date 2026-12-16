@@ -24,7 +24,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAME = "diagram-design"
+PLUGIN_NAME = "cathryn-diagram-design"
+SKILL_NAME = "diagram-design"
 MANIFEST_PATHS = {
     "Claude": Path(".claude-plugin/plugin.json"),
     "Codex": Path(".codex-plugin/plugin.json"),
@@ -291,7 +292,7 @@ def verify_marketplaces(root: Path, errors: list[str]) -> None:
     plugin_root = codex_root or claude_root or factory_root
     if plugin_root is None:
         return
-    skill = plugin_root / "skills" / PLUGIN_NAME / "SKILL.md"
+    skill = plugin_root / "skills" / SKILL_NAME / "SKILL.md"
     if not skill.is_file():
         errors.append(f"packaged skill is missing: {skill.relative_to(root)}")
     commands = plugin_root / "commands"
@@ -315,9 +316,9 @@ def verify_native_skill_path(
         errors.append(
             f"{label} manifest skills must resolve to {canonical.as_posix()}/"
         )
-    skill = skills_root / PLUGIN_NAME / "SKILL.md"
+    skill = skills_root / SKILL_NAME / "SKILL.md"
     if not skill.is_file():
-        errors.append(f"{label} skills path does not contain {PLUGIN_NAME}/SKILL.md")
+        errors.append(f"{label} skills path does not contain {SKILL_NAME}/SKILL.md")
 
 
 def verify_qoder_commands(
@@ -469,7 +470,7 @@ def verify_skill_metadata_version(root: Path, manifests: dict[str, dict[str, Any
     2.5.0 manifests until a post-merge sweep caught it. Nothing else reads
     both numbers, so nothing else can notice.
     """
-    skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+    skill = root / "skills" / SKILL_NAME / "SKILL.md"
     if not skill.is_file():
         errors.append(f"missing {skill.relative_to(root).as_posix()}")
         return

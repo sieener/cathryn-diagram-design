@@ -387,7 +387,7 @@ def main() -> int:
             ("pi", verify.CHANNEL_GIT, "pi update --extensions"),
             ("cowork", verify.CHANNEL_MARKETPLACE, "mirror"),
             ("codex", verify.CHANNEL_MARKETPLACE, "codex plugin marketplace upgrade"),
-            ("claude-code", verify.CHANNEL_MARKETPLACE, "/plugin install diagram-design@diagram-design"),
+            ("claude-code", verify.CHANNEL_MARKETPLACE, "/plugin install cathryn-diagram-design@cathryn-diagram-design"),
             ("cursor", verify.CHANNEL_COPIED, "newer checkout"),
         ):
             recipe = verify.update_recipe(host_name, channel_name)
@@ -567,7 +567,7 @@ def main() -> int:
         check = verify.check_common_path_mistakes(
             missing_skill_root, unrelated_project, "claude-code", verify.CHANNEL_MARKETPLACE
         )
-        if check.status != verify.WARN or "/plugin install diagram-design@diagram-design" not in (check.fix or ""):
+        if check.status != verify.WARN or "/plugin install cathryn-diagram-design@cathryn-diagram-design" not in (check.fix or ""):
             raise AssertionError(
                 f"missing skill after marketplace install must print the reinstall recipe: {check}"
             )

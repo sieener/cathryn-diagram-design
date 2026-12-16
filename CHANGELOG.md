@@ -4,6 +4,12 @@ All notable changes to diagram-design are recorded here. The format follows [Kee
 
 Versioning note: pull requests do not edit the plugin version. After each merge to `main`, the Auto Version Bump workflow raises the Claude, Codex, and Factory manifest versions together, a patch by default or a minor or major when a merged PR carries a `release:minor` or `release:major` label. Rapid merges can share one bump, and before that workflow existed some patch numbers were reserved and never shipped, so the patch numbers below have gaps. See [ADR 0009](docs/adr/0009-versions-are-bumped-on-main-after-merge.md). This file groups releases by minor version and summarizes them; dates come from the git history of the manifest version field.
 
+## [2.6.262-sieener.2] - 2026-12-17
+
+### Changed
+
+- The plugin is now `cathryn-diagram-design`, author first, and its repo is `sieener/cathryn-diagram-design`. No skill changed.
+
 ## [Unreleased]
 
 ### Added
