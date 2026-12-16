@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "diagram-design",
+  "displayName": "Diagram Design (sieener)",
+  "version": "2.6.262-sieener.1",
+  "description": "Editorial diagrams and charts in your brand, as self-contained HTML and SVG, drawn from a description. Redraws draw.io, Mermaid, Excalidraw and PlantUML files. Exports SVG, PNG and PDF.",
+  "author": {
+    "name": "Cathryn Lavery",
+    "url": "https://github.com/cathrynlavery"
+  },
+  "homepage": "https://github.com/sieener/diagram-design",
+  "repository": "https://github.com/sieener/diagram-design",
+  "license": "MIT",
+  "skills": ["./skills/diagram-design"]
+}

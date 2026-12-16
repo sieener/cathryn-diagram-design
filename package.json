@@ -1,0 +1,21 @@
+{
+  "name": "diagram-design",
+  "version": "2.6.262-sieener.1",
+  "private": true,
+  "description": "Editorial diagrams and charts in your brand, as self-contained HTML and SVG",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sieener/diagram-design"
+  },
+  "license": "MIT",
+  "files": [
+    "skills/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".antigravity-plugin/",
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.md",
+    "README.md",
+    "FORK.md"
+  ]
+}
