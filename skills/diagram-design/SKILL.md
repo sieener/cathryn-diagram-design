@@ -1,6 +1,6 @@
 ---
 name: diagram-design
-description: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.
+description: "Editorial diagrams and charts drawn from a description, for docs and decks: architecture, flowchart, sequence, state machine, ER, timeline, swimlane, org chart, Gantt, Sankey, bar, line, scatter and more, as self-contained HTML, SVG or PNG in your brand. Redraws draw.io, Mermaid, Excalidraw and PlantUML files. A diagram traced from a repository's code, a code analysis or a PR walkthrough goes to the `archify` skill, not this one."
 license: MIT
 metadata:
   version: "2.6"
