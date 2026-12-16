@@ -1,6 +1,6 @@
 # Environment doctor
 
-Load this file when the user asks to run diagnostics, health checks, or first-run troubleshooting, or when they invoke `/diagram-design:doctor` or `/doctor`.
+Load this file when the user asks to run diagnostics, health checks, or first-run troubleshooting, or when they ask for the doctor.
 
 The goal is a one-shot report that checks local readiness for Diagram Design import/export and command routing, without mutating user files or installing dependencies.
 
@@ -126,14 +126,6 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
   their absence is not a warning or failure.
 
 5. Plugin wiring surfaces (maintainer-checkout mode only)
-- Verify Claude command files exist and point to their references:
-  - `commands/export-diagram.md` -> `references/export.md`
-  - `commands/import-drawio.md` -> `references/import-drawio.md`
-  - `commands/import-mermaid.md` -> `references/import-mermaid.md`
-  - `commands/import-excalidraw.md` -> `references/import-excalidraw.md`
-  - `commands/import-plantuml.md` -> `references/import-plantuml.md`
-  - `commands/profile.md` -> `references/profiles.md`
-  - `commands/doctor.md` -> `references/doctor.md`
 - Verify Pi prompt files exist and point to their references:
   - `prompts/export-diagram.md` -> `references/export.md`
   - `prompts/import-mermaid.md` -> `references/import-mermaid.md`
@@ -143,7 +135,7 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
   - `prompts/doctor.md` -> `references/doctor.md`
 - Missing files are `fail`.
 - Mismatched reference routing is `fail`.
-- In installed-skill mode, report that maintainer command/prompt wiring is not
+- In installed-skill mode, report that maintainer prompt wiring is not
   applicable; partial or absent repository routing trees are not failures.
 
 6. Marketplace plugin version alignment (installed-skill mode included)
@@ -235,5 +227,5 @@ Doctor summary: WARN (8 pass, 1 warn, 0 fail)
 
 Next actions
 - Provision an approved Playwright renderer in the host environment, then re-run this check. (Provision it in the same Python environment Claude Code invokes, then run /reload-plugins so the session picks it up. If PNG export still fails after a marketplace install, restart the session so the host reloads the plugin environment.)
-- Re-run: /diagram-design:doctor --strict
+- Re-run the doctor with `--strict`
 ```

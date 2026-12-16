@@ -24,6 +24,5 @@
     "semantic-patterns",
     "schedule-network"
   ],
-  "commands": "./commands/",
   "skills": "./skills/"
 }

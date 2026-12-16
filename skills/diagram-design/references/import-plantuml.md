@@ -6,7 +6,7 @@ Turn PlantUML sequence and class source into an editorial-quality diagram at the
 
 ## Trigger
 
-Load this file for `.puml`, `.plantuml`, `.pu`, or Markdown containing fenced `plantuml` / `puml` blocks when the user asks to convert, redraw, simplify, or present the diagram, or uses `/diagram-design:import-plantuml`.
+Load this file for `.puml`, `.plantuml`, `.pu`, or Markdown containing fenced `plantuml` / `puml` blocks when the user asks to convert, redraw, simplify, or present the diagram.
 
 ---
 
