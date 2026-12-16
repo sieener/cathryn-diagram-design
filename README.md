@@ -70,7 +70,7 @@ In Claude Code, the plugin marketplace gets you updates and the slash commands:
 
 ```text
 /plugin marketplace add cathrynlavery/diagram-design
-/plugin install diagram-design@diagram-design
+/plugin install cathryn-diagram-design@cathryn-diagram-design
 ```
 
 Official builds come only from this repository. LittleMight, Cathryn Lavery's company, publishes the plugin directory listings; a listing under any other name is an unofficial copy. [PRIVACY.md](PRIVACY.md) lists what the skill sends over the network.
@@ -78,7 +78,7 @@ Official builds come only from this repository. LittleMight, Cathryn Lavery's co
 <details>
 <summary><b>Claude Code</b>: turn on auto-update</summary>
 
-After installing, run `/plugin`, open **Marketplaces**, select **diagram-design**, and choose **Enable auto-update**. Claude Code disables auto-update by default for third-party marketplaces; after this toggle, it refreshes the marketplace and installed plugin in the background after startup. Run `/reload-plugins` when prompted, or let the next session load the update.
+After installing, run `/plugin`, open **Marketplaces**, select **cathryn-diagram-design**, and choose **Enable auto-update**. Claude Code disables auto-update by default for third-party marketplaces; after this toggle, it refreshes the marketplace and installed plugin in the background after startup. Run `/reload-plugins` when prompted, or let the next session load the update.
 
 </details>
 
@@ -119,10 +119,10 @@ This is a standalone install, separate from the marketplaces below: it does not 
 
 ```bash
 codex plugin marketplace add cathrynlavery/diagram-design
-codex plugin add diagram-design@diagram-design
+codex plugin add cathryn-diagram-design@cathryn-diagram-design
 ```
 
-Codex refreshes configured Git marketplaces at startup. To fetch immediately, run `codex plugin marketplace upgrade diagram-design` and start a new session.
+Codex refreshes configured Git marketplaces at startup. To fetch immediately, run `codex plugin marketplace upgrade cathryn-diagram-design` and start a new session.
 
 </details>
 
@@ -158,10 +158,10 @@ Start a new task after installing or updating the plugin.
 
 ```bash
 copilot plugin marketplace add cathrynlavery/diagram-design
-copilot plugin install diagram-design@diagram-design
+copilot plugin install cathryn-diagram-design@cathryn-diagram-design
 ```
 
-Copilot installs the shared Diagram Design skill plus its doctor, export, import, and profile capabilities from the existing repository marketplace. Confirm discovery with `copilot skill list` (or `/skills` in an interactive session), then ask for a diagram in natural language. To fetch a merged update, run `copilot plugin marketplace update diagram-design`, then `copilot plugin update diagram-design@diagram-design`.
+Copilot installs the shared Diagram Design skill plus its doctor, export, import, and profile capabilities from the existing repository marketplace. Confirm discovery with `copilot skill list` (or `/skills` in an interactive session), then ask for a diagram in natural language. To fetch a merged update, run `copilot plugin marketplace update cathryn-diagram-design`, then `copilot plugin update cathryn-diagram-design@cathryn-diagram-design`.
 
 </details>
 
@@ -170,10 +170,10 @@ Copilot installs the shared Diagram Design skill plus its doctor, export, import
 
 ```bash
 droid plugin marketplace add https://github.com/cathrynlavery/diagram-design
-droid plugin install diagram-design@diagram-design --scope user
+droid plugin install cathryn-diagram-design@cathryn-diagram-design --scope user
 ```
 
-Droid tracks Git plugins by commit rather than the manifest's display version. To fetch a merged update, run `droid plugin marketplace update diagram-design`, then `droid plugin update diagram-design@diagram-design --scope user`, and start a new session.
+Droid tracks Git plugins by commit rather than the manifest's display version. To fetch a merged update, run `droid plugin marketplace update cathryn-diagram-design`, then `droid plugin update cathryn-diagram-design@cathryn-diagram-design --scope user`, and start a new session.
 
 </details>
 

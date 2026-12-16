@@ -22,7 +22,8 @@ VERSION_HISTORY_SCRIPT = ROOT / "scripts/plugin_version_history.py"
 AUTO_BUMP_WORKFLOW = ROOT / ".github/workflows/auto-bump.yml"
 CI_WORKFLOW = ROOT / ".github/workflows/ci.yml"
 VERSION_GATE_STEP = "Forbid manifest version changes in pull requests"
-PLUGIN_NAME = "diagram-design"
+PLUGIN_NAME = "cathryn-diagram-design"
+SKILL_NAME = "diagram-design"
 
 
 def load_module(name: str, path: Path) -> ModuleType:
@@ -118,11 +119,11 @@ def write_skill(root: Path, version: str) -> None:
     valid package and would only prove the gate can be tripped by its own
     test data.
     """
-    skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+    skill = root / "skills" / SKILL_NAME / "SKILL.md"
     skill.parent.mkdir(parents=True, exist_ok=True)
     minor = ".".join(version.split(".")[:2])
     skill.write_text(
-        f'---\nname: {PLUGIN_NAME}\nmetadata:\n  version: "{minor}"\n---\n',
+        f'---\nname: {SKILL_NAME}\nmetadata:\n  version: "{minor}"\n---\n',
         encoding="utf-8",
     )
 
@@ -374,7 +375,7 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        alternate = root / "alternate-skills" / PLUGIN_NAME
+        alternate = root / "alternate-skills" / SKILL_NAME
         alternate.mkdir(parents=True)
         (alternate / "SKILL.md").write_text("---\nname: diagram-design\n---\n")
         qoder_path = root / ".qoder-plugin/plugin.json"
@@ -404,9 +405,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\n---\n\nExample only:\nversion: "1.2"\n',
+            f'---\nname: {SKILL_NAME}\n---\n\nExample only:\nversion: "1.2"\n',
             encoding="utf-8",
         )
         expect_failure(
@@ -417,9 +418,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\nversion: "1.2"\nmetadata:\n  owner: test\n---\n',
+            f'---\nname: {SKILL_NAME}\nversion: "1.2"\nmetadata:\n  owner: test\n---\n',
             encoding="utf-8",
         )
         expect_failure(
@@ -430,9 +431,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\nmetadata:\n  version: [broken\n'
+            f'---\nname: {SKILL_NAME}\nmetadata:\n  version: [broken\n'
             '  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -444,9 +445,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\nmetadata:\n  version: "1.2"\n'
+            f'---\nname: {SKILL_NAME}\nmetadata:\n  version: "1.2"\n'
             '  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -458,9 +459,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\ndescription: [unterminated\n'
+            f'---\nname: {SKILL_NAME}\ndescription: [unterminated\n'
             'metadata:\n  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -472,9 +473,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\nmetadata:\n  version:"1.2"\n---\n',
+            f'---\nname: {SKILL_NAME}\nmetadata:\n  version:"1.2"\n---\n',
             encoding="utf-8",
         )
         expect_failure(
@@ -485,9 +486,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\ndescription: broken: value\n'
+            f'---\nname: {SKILL_NAME}\ndescription: broken: value\n'
             'metadata:\n  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -499,9 +500,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\ndescription: "bad\\q"\n'
+            f'---\nname: {SKILL_NAME}\ndescription: "bad\\q"\n'
             'metadata:\n  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -513,9 +514,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\ndescription: "line one\\nline two and '
+            f'---\nname: {SKILL_NAME}\ndescription: "line one\\nline two and '
             '\\"quoted\\" with unicode \\u2192"\nmetadata:\n  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -526,9 +527,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\ndescription: "highest scalar \\U0010FFFF"\n'
+            f'---\nname: {SKILL_NAME}\ndescription: "highest scalar \\U0010FFFF"\n'
             'metadata:\n  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -539,9 +540,9 @@ def test_verifier() -> None:
 
     with package_repo() as root:
         set_versions(root, "1.2.4", "1.2.4")
-        skill = root / "skills" / PLUGIN_NAME / "SKILL.md"
+        skill = root / "skills" / SKILL_NAME / "SKILL.md"
         skill.write_text(
-            f'---\nname: {PLUGIN_NAME}\ndescription: "out of range \\U00110000"\n'
+            f'---\nname: {SKILL_NAME}\ndescription: "out of range \\U00110000"\n'
             'metadata:\n  version: "1.2"\n---\n',
             encoding="utf-8",
         )
@@ -611,7 +612,7 @@ def test_bumper() -> None:
         root = Path(scratch)
         seed_package(root)
         skill = root / BUMP.SKILL_PATH
-        skill.write_text(f"---\nname: {PLUGIN_NAME}\n---\n", encoding="utf-8")
+        skill.write_text(f"---\nname: {SKILL_NAME}\n---\n", encoding="utf-8")
         before = {
             relative: (root / relative).read_text(encoding="utf-8")
             for relative in BUMP.MANIFEST_PATHS

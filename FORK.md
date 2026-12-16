@@ -2,7 +2,7 @@
 
 - Upstream: https://github.com/cathrynlavery/diagram-design
 - Base: `main` at `f2013f5efdaedc65706aaf4fecedce7687c1223e` (upstream 2.6.262)
-- Fork: https://github.com/sieener/diagram-design, branch `fork/sieener`
+- Fork: https://github.com/sieener/cathryn-diagram-design, branch `fork/sieener`
 
 ## Versions and tags
 
