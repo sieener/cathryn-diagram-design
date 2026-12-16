@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "cathryn-diagram-design",
   "displayName": "Diagram Design (sieener)",
-  "version": "2.6.262-sieener.1",
+  "version": "2.6.262-sieener.2",
   "description": "Editorial diagrams and charts in your brand, as self-contained HTML and SVG, drawn from a description. Redraws draw.io, Mermaid, Excalidraw and PlantUML files. Exports SVG, PNG and PDF.",
   "author": {
     "name": "Cathryn Lavery",

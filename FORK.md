@@ -6,7 +6,7 @@
 
 ## Versions and tags
 
-Version is the upstream version plus `-sieener.N`: `2.6.262-sieener.1`. Keep it equal in `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `.qoder-plugin/plugin.json` and `.factory-plugin/plugin.json`. Tags: `v<version>` and `diagram-design--v<version>` (the installer fetches the second).
+Version is the upstream version plus `-sieener.N`: `2.6.262-sieener.2`. Keep it equal in `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `.qoder-plugin/plugin.json` and `.factory-plugin/plugin.json`. Tags: `v<version>` and `diagram-design--v<version>` (the installer fetches the second).
 
 ## Local edits, to re-apply after a sync
 
