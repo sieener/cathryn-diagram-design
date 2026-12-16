@@ -17,6 +17,18 @@
 
 <a href="https://trendshift.io/repositories/26141" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/26141" alt="cathrynlavery/diagram-design on Trendshift" width="250" height="55"/></a>
 
+> **Fork note (sieener).** This is a fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) packaged to run in Claude Code, Codex, Pi and Antigravity through the ai-dotfiles installer. What differs from upstream: no `commands/` (every job is reached by asking the skill); `SKILL.md` is under 24,000 bytes with the detail moved to `references/`; a brand is never written into the install, only to `~/.diagram-design/` (project marker, then personal default `~/.diagram-design/default-profile`, then the shipped style guide); a shorter description that sends diagrams traced from code to the `archify` skill; a `package.json` and an Antigravity manifest. Base commit, version scheme and every local edit: [FORK.md](FORK.md).
+>
+> | Feature | Claude Code | Codex | Pi | Antigravity |
+> |---|---|---|---|---|
+> | Skill (`skills/diagram-design`) | yes | yes | yes | yes, native manifest |
+> | Commands (`commands/`) | removed; ask for the job | removed; ask for the job | removed; `prompts/` templates still load from a git install | removed; ask for the job |
+> | MCP server (`scripts/mcp_server.py`) | not registered; manual only | not registered; manual only | not registered; manual only | not registered; manual only |
+> | Hooks | none shipped | none shipped | none shipped | none shipped |
+> | PNG and PDF export | needs Playwright, skipped when missing | same | same | same |
+>
+> The ai-dotfiles installer carries skills only: it places no MCP servers, hooks or `prompts/`.
+
 **[Website](https://diagramdesign.dev) · [Gallery](https://cathrynlavery.github.io/diagram-design/) · [Changelog](CHANGELOG.md)**
 
 [Install](#install) · [What it makes](#what-it-makes) · [Quickstart](#quickstart) · [Match your brand](#onboarding-make-it-look-like-your-brand) · [Import](#import-from-drawio-mermaid-excalidraw-or-plantuml) · [Export](#export-to-png--svg) · [Contributing](#contributing)
@@ -206,7 +218,7 @@ Copy or symlink `skills/diagram-design/` to `.opencode/skills/diagram-design` in
 <details>
 <summary><b>Troubleshooting an install</b></summary>
 
-If PNG export silently fails or the skill won't load after installing, run the doctor: `/diagram-design:doctor` in Claude Code or Codex, `/doctor` in Pi, or ask `run diagram-design doctor` in any host. It is read-only (it never installs packages or edits files) and prints a one-shot `Next actions` list.
+If PNG export silently fails or the skill won't load after installing, run the doctor: `/doctor` in Pi, or ask `run diagram-design doctor` in any host. It is read-only (it never installs packages or edits files) and prints a one-shot `Next actions` list.
 
 The doctor is host-aware. It auto-detects the host it runs under, or you can force a profile with `--host claude-code|cowork|codex|cursor|pi`. Beyond the Python and Playwright+Chromium checks for PNG export, it detects how Diagram Design was installed (marketplace, git, or copied) and prints the matching update or reinstall recipe from this section; advises confirming the active marketplace plugin version against the installed plugin manifest's full version, checking `SKILL.md` `metadata.version` against it at MAJOR.MINOR only; warns when a Pi git install tracks an unpinned branch; and, under Cowork, checks that the install goes through a private organization mirror rather than the public repository. Add `--strict` to turn warnings into a failing exit and `--json` for a machine-readable report. The full contract lives in [`references/doctor.md`](skills/diagram-design/references/doctor.md).
 
@@ -444,7 +456,7 @@ See [`skills/diagram-design/references/onboarding.md`](skills/diagram-design/ref
 
 Onboard a brand once, save the result as a named profile, then add a `.diagram-design` marker containing `profile: <slug>` to each client project. Marker projects read `~/.diagram-design/profiles/<slug>.md` directly, so parallel workspaces can use different brands without overwriting a shared installed `style-guide.md`.
 
-The profile library is shared across Claude Code, Codex, Factory Droid, and Pi. Use `/diagram-design:profile` in Claude Code, `/profile` in Factory Droid or Pi, or ask in natural language in any host. See [`profiles.md`](skills/diagram-design/references/profiles.md) for the storage, marker, and recovery contract. Three shipped presets (`blueprint`, `mono-print`, `graphite`) live in [`skills/diagram-design/references/presets/`](skills/diagram-design/references/presets/) and load like profiles.
+The profile library is shared across Claude Code, Codex, Factory Droid, and Pi. Use `/profile` in Pi, or ask in natural language in any host (for example, "list my diagram profiles" or "save this style as acme"). See [`profiles.md`](skills/diagram-design/references/profiles.md) for the storage, marker, and recovery contract. Three shipped presets (`blueprint`, `mono-print`, `graphite`) live in [`skills/diagram-design/references/presets/`](skills/diagram-design/references/presets/) and load like profiles.
 
 ---
 
@@ -489,14 +501,12 @@ Already have diagrams in draw.io / diagrams.net, Mermaid, Excalidraw, or PlantUM
 *A 12-node draw.io file redrawn at `balanced` detail for a blog post. The source's six pastel fills became one accent; its hand-dragged coordinates became a 4px grid.*
 
 ```
-/diagram-design:import-drawio platform.drawio
-/diagram-design:import-drawio platform.drawio --size=slide-16x9 --detail=simplified --audience=executive
-/diagram-design:import-drawio platform.drawio --detail=faithful --format=png --page=all
-/diagram-design:import-mermaid README.md --diagram=all
-/diagram-design:import-mermaid architecture.mmd --size=slide-16x9 --detail=simplified
-/diagram-design:import-excalidraw whiteboard.excalidraw --size=slide-16x9 --detail=simplified
-/diagram-design:import-plantuml sequence.puml
-/diagram-design:import-plantuml classes.puml --size=slide-16x9 --detail=simplified
+redraw platform.drawio
+redraw platform.drawio for a 16:9 slide, simplified, for executives
+redraw every page of platform.drawio at faithful detail as PNG
+redraw every Mermaid block in README.md
+redraw whiteboard.excalidraw for a slide
+redraw sequence.puml
 ```
 
 Or just ask: *"redraw this drawio file for my deck"*, *"make this Mermaid block editorial"*, *"make this whiteboard sketch presentable"*, *"redraw this PlantUML sequence"*, or *"この Mermaid をスライド用にきれいにして"*.
@@ -564,24 +574,13 @@ python3 scripts/check-diagrams.py 'docs/diagrams/**/*.html'
 
 ## Export to PNG / SVG
 
-Diagrams ship as self-contained HTML, but you can export the diagram itself for Figma, slides, or social cards. SVG export also carries CDATA-wrapped diagram CSS, including selectors bound to the original SVG root, and preserves quoted selector values containing comment delimiters. Numeric character references in SVG text and attributes retain their HTML meaning (for example, `&#128;` stays `€`). You can export `流程.html` directly to `流程.svg` without renaming the source. Use the slash command for your agent:
-
-**Pi:**
+Diagrams ship as self-contained HTML, but you can export the diagram itself for Figma, slides, or social cards. SVG export also carries CDATA-wrapped diagram CSS, including selectors bound to the original SVG root, and preserves quoted selector values containing comment delimiters. Numeric character references in SVG text and attributes retain their HTML meaning (for example, `&#128;` stays `€`). You can export `流程.html` directly to `流程.svg` without renaming the source. In Pi, use the prompt template:
 
 ```
 /export-diagram path/to/diagram.html
 /export-diagram path/to/diagram.html --svg-only
 /export-diagram path/to/diagram.html --png-only --scale=3
 /export-diagram path/to/diagram.html --registry
-```
-
-**Claude Code:**
-
-```
-/diagram-design:export-diagram path/to/diagram.html
-/diagram-design:export-diagram path/to/diagram.html --svg-only
-/diagram-design:export-diagram path/to/diagram.html --png-only --scale=3
-/diagram-design:export-diagram path/to/diagram.html --registry
 ```
 
 Or just ask in natural language:
@@ -607,7 +606,7 @@ For motion-enabled HTML, export the explicit final state: open `?motion=static`,
 - **Shell:** The skill runs its bundled Python scripts locally for diagram self-checks, geometry verification, import extraction, rendering, export, and issue-report drafting. Its MCP server runs on the user's computer over standard input/output and operates on an existing diagram file; it does not create the diagram. The issue-report helper can use the GitHub CLI (`gh`) to search existing issues for duplicates while drafting a report, if `gh` is installed and authenticated; this sends keywords from the scrubbed report title to GitHub. The `--submit` option controls whether a new issue is created. If `gh` is unavailable or unauthenticated, the helper prints a prefilled GitHub link. Before submitting, it scrubs paths and sensitive-looking values from the report.
 
 - **Browser:** Visual previews and PNG/PDF exports open the local diagram HTML in Chromium through Playwright. A preview is written to a temporary folder; requested exports are written beside the source HTML. The page may load the Google Fonts stylesheet linked by the diagram (or no external font resource when system fonts are used). Website-based brand onboarding can use `agent-browser` or `fetch` to inspect an external URL, but the skill requires the user's explicit confirmation before contacting that URL; fetched page content is treated as untrusted data.
-- **Files:** The skill reads the diagram and source files needed for the requested task. Checks and SVG export read the source diagram; rendering writes a temporary preview; requested SVG, PNG, or PDF exports are written beside the source HTML. Brand onboarding can update `references/style-guide.md`; profile commands can read and save profiles under `~/.diagram-design/profiles/`; and a project can contain a `.diagram-design` marker selecting a profile. The MCP server reads only `.html` and `.htm` diagram files and writes exports only beside their source.
+- **Files:** The skill reads the diagram and source files needed for the requested task. Checks and SVG export read the source diagram; rendering writes a temporary preview; requested SVG, PNG, or PDF exports are written beside the source HTML. Brand onboarding saves profiles under `~/.diagram-design/profiles/` and never edits the installed `references/style-guide.md`; profile jobs can read and save profiles under `~/.diagram-design/profiles/`; and a project can contain a `.diagram-design` marker selecting a profile. The MCP server reads only `.html` and `.htm` diagram files and writes exports only beside their source.
 
 ## MCP server
 
@@ -663,15 +662,10 @@ diagram-design/
 ├── .codex-plugin/                    # Codex plugin manifest
 ├── .factory-plugin/                  # Factory Droid marketplace + plugin manifest
 ├── .qoder-plugin/                    # Qoder native plugin manifest
+├── FORK.md                           # sieener fork: base, version scheme, local edits
+├── package.json                      # version for the ai-dotfiles installer; `files` list
+├── .antigravity-plugin/              # Antigravity native plugin manifest
 ├── action.yml                        # reusable GitHub Action: check committed diagrams
-├── commands/
-│   ├── export-diagram.md             # plugin export command
-│   ├── import-drawio.md              # plugin draw.io import command
-│   ├── import-mermaid.md             # plugin Mermaid import command
-│   ├── import-excalidraw.md          # plugin Excalidraw import command
-│   ├── import-plantuml.md            # plugin PlantUML import command
-│   ├── profile.md                    # plugin client-profile command
-│   └── doctor.md                     # plugin environment diagnostics command
 ├── prompts/
 │   ├── export-diagram.md             # Pi `/export-diagram` prompt template
 │   ├── import-mermaid.md             # Pi Mermaid import prompt template
