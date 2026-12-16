@@ -390,3 +390,28 @@ CSS grouping rules are scanned once and preserved without recursively rescanning
 The exporter keeps optional defs in comments namespaced so they can be uncommented later. Only referenceable defs element types have their IDs renamed; live titles and other elements retain their IDs and accessibility references.
 
 Animation property names are compared after CSS escape decoding, while their authored spelling is preserved. Page styles and inline attributes keep their binding to namespaced keyframes, including `anim\61 tion` and vendor-prefixed properties. Nested animation declarations and SVG-local animation stylesheets remain unsupported and fail clearly, including escaped property names.
+
+---
+
+## Asking for an export: defaults and required behavior
+
+Moved from the removed export command. The person asks in plain words ("export this as PNG at 3x", "just the SVG", "also a PDF on A4", "give me the registry"); you pass the matching options to the helpers.
+
+**Defaults.**
+
+- With no format named (or only a scale or output path), produce both `.svg` and `.png` next to the source (`diagram.html` gives `diagram.svg` and `diagram.png`).
+- SVG only, PNG only or PDF only restrict the output to that one format. Asking for a PDF adds `.pdf` alongside the default or chosen formats.
+- PNG renders at scale 2. Page size `a4`, `a3` or `letter` fits the PDF onto a landscape sheet; `--full-page` keeps the editorial wrapper in the PDF.
+- A registry request on its own produces only `<basename>.registry.json`: no SVG, PNG or PDF, and no check for Playwright, so it works on a host without it. Procedure: [`export-registry.md`](export-registry.md). To also get an image or PDF, the person must ask for that format too.
+- An output path is a base path; the format extension is appended to every produced format.
+
+**Required behavior.**
+
+1. If no source file was named, ask which `.html` file to export. Never guess.
+2. If the source is `assets/index.html` (the gallery, many SVGs in one file), refuse and ask which diagram file.
+3. If the source has no `<svg>` block, refuse and say so; write nothing.
+4. If PNG or PDF is requested and Playwright is missing, give the install instruction from this reference verbatim and stop. Never install it.
+5. Reject a PNG scale that is not a finite number from 1 to 4 (fractions such as 1.25 are valid).
+6. Reject asking for more than one of SVG only, PNG only and PDF only: they are mutually exclusive.
+7. If a registry is requested and the source has no `data-block-id` attributes, refuse and say so; never write an empty or partial registry.
+8. After exporting, report the file paths and sizes.

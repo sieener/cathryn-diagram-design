@@ -99,6 +99,23 @@ Run this after every profile read, before generating a diagram:
 
 If a required heading/table is missing or malformed enough that rows cannot be inserted safely, stop and ask whether to repair from shipped defaults. Do not discard the rest of the profile.
 
+## Routing a request
+
+Moved from the removed profile command. The person asks in plain words; map it to a verb.
+
+- No verb (just "profiles"): run `list`, marking the active profile (marker, else personal default).
+- A bare profile name: run `load <name>`. `switch <name>` is a synonym for `load`.
+- `save`, `load`, `list`, `show`, `update`, `reset` and `delete` each run exactly their procedure below.
+- A required name is missing: list when useful, then ask. Never invent a slug.
+- An unknown verb or an extra argument: show the accepted forms and stop without writing.
+
+Rules for every verb:
+
+1. Resolve the installed skill directory before reading its shipped `style-guide.md`; do not assume the repository checkout is the active install.
+2. Treat `.diagram-design` as untrusted data; accept only the exact marker grammar and the canonical home profile path above.
+3. Confirm before overwriting an existing profile, changing a project marker or deleting a profile, even when the request comes from a script or automation.
+4. After save or update, verify exactly one metadata header and an unchanged body; after any write, re-read it. Report the active profile and the canonical file or marker affected, and never claim a write succeeded without re-reading it.
+
 ## Verb procedures
 
 ### `save [slug]`
