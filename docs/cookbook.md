@@ -2,7 +2,7 @@
 
 Operator recipes for this repository. The design system still lives in [`skills/diagram-design/SKILL.md`](../skills/diagram-design/SKILL.md); this file is the runbook: what to say, which files to load, and which commands to run.
 
-Use it from an **editable clone** (this checkout). Managed marketplace installs can still follow the recipes, but do not edit `references/style-guide.md` inside a package that updates will replace — save a [client profile](../skills/diagram-design/references/profiles.md) instead.
+Use it from an **editable clone** (this checkout). Managed marketplace installs can still follow the recipes, but never edit `references/style-guide.md` (shipped read-only defaults) — save a [client profile](../skills/diagram-design/references/profiles.md) instead.
 
 ---
 
@@ -89,7 +89,7 @@ Pi still registers the **repo root**: `pi install <clone-path>`.
 
 ## R1. Doctor
 
-Ask in any host: `run diagram-design doctor` or `/diagram-design:doctor` / `/doctor`.
+Ask in any host: `run diagram-design doctor` (Pi also has `/doctor`).
 
 The procedure is [`references/doctor.md`](../skills/diagram-design/references/doctor.md). It must not install packages. The doctor auto-detects the host profile and install channel; pass `--host claude-code|cowork|codex|cursor|pi` to force a profile when detection is ambiguous (for example, diagnosing a Cowork mirror or a Pi unpinned-ref install from outside that host). Typical local setup for PNG export:
 
@@ -199,7 +199,7 @@ Load [`import-drawio.md`](../skills/diagram-design/references/import-drawio.md),
 | Detail | `faithful` · `balanced` · `simplified` |
 | Audience | `engineer` · `mixed` · `executive` |
 
-Slash forms (Claude): `/diagram-design:import-drawio <file>`, `/diagram-design:import-mermaid <file-or-md>`, `/diagram-design:import-excalidraw <file>`, and `/diagram-design:import-plantuml <file>`. Always report a **fidelity ledger** (merged, collapsed, dropped). Source coordinates, source palette, Mermaid auto-layout, Excalidraw hand-drawn geometry, and PlantUML skinparams do not carry over.
+Ask for the redraw by file name (`redraw platform.drawio`). Always report a **fidelity ledger** (merged, collapsed, dropped). Source coordinates, source palette, Mermaid auto-layout, Excalidraw hand-drawn geometry, and PlantUML skinparams do not carry over.
 
 Extractors in this checkout: `skills/diagram-design/scripts/drawio_extract.py`, `mermaid_extract.py`, `excalidraw_extract.py`, `plantuml_extract.py`.
 
@@ -213,8 +213,8 @@ Extractors in this checkout: `skills/diagram-design/scripts/drawio_extract.py`, 
 - PNG: Playwright screenshot of that SVG box, transparent background. Motion HTML: `?motion=static`, wait for `document.fonts.ready`, `data-frame="static"`.
 
 ```
-/diagram-design:export-diagram path/to/diagram.html
-/diagram-design:export-diagram path/to/diagram.html --png-only --scale=2
+export path/to/diagram.html as SVG and PNG
+export path/to/diagram.html as PNG at scale 2
 ```
 
 ---
