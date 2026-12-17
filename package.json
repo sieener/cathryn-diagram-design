@@ -1,11 +1,11 @@
 {
-  "name": "cathryn-diagram-design",
+  "name": "cathrynlavery-diagram-design",
   "version": "2.6.262-sieener.2",
   "private": true,
   "description": "Editorial diagrams and charts in your brand, as self-contained HTML and SVG",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sieener/cathryn-diagram-design"
+    "url": "https://github.com/sieener/cathrynlavery-diagram-design"
   },
   "license": "MIT",
   "files": [

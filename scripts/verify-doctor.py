@@ -467,13 +467,13 @@ def update_recipe(host: str | None, channel: str | None) -> str:
             )
         if host == "codex":
             return (
-                "Update with: codex plugin marketplace upgrade cathryn-diagram-design, "
+                "Update with: codex plugin marketplace upgrade cathrynlavery-diagram-design, "
                 "then start a new session."
             )
         return (
-            "Update via /plugin -> Marketplaces -> cathryn-diagram-design -> Enable "
+            "Update via /plugin -> Marketplaces -> cathrynlavery-diagram-design -> Enable "
             "auto-update, then run /reload-plugins when prompted. Reinstall with: "
-            "/plugin install cathryn-diagram-design@cathryn-diagram-design."
+            "/plugin install cathrynlavery-diagram-design@cathrynlavery-diagram-design."
         )
     if channel == CHANNEL_GIT:
         if host == "pi":

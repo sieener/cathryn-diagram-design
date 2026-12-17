@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAME = "cathryn-diagram-design"
+PLUGIN_NAME = "cathrynlavery-diagram-design"
 SKILL_NAME = "diagram-design"
 MANIFEST_PATHS = {
     "Claude": Path(".claude-plugin/plugin.json"),

@@ -1,11 +1,11 @@
 {
-  "name": "cathryn-diagram-design",
+  "name": "cathrynlavery-diagram-design",
   "interface": {
     "displayName": "Diagram Design"
   },
   "plugins": [
     {
-      "name": "cathryn-diagram-design",
+      "name": "cathrynlavery-diagram-design",
       "source": {
         "source": "local",
         "path": "./"

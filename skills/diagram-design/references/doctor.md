@@ -98,9 +98,9 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
 - Print the matching update/reinstall recipe (all cited from the README Install
   section):
   - `marketplace` + `claude-code` — enable auto-update via `/plugin` →
-    **Marketplaces** → **cathryn-diagram-design**, run `/reload-plugins` when prompted;
-    reinstall with `/plugin install cathryn-diagram-design@cathryn-diagram-design`.
-  - `marketplace` + `codex` — `codex plugin marketplace upgrade cathryn-diagram-design`,
+    **Marketplaces** → **cathrynlavery-diagram-design**, run `/reload-plugins` when prompted;
+    reinstall with `/plugin install cathrynlavery-diagram-design@cathrynlavery-diagram-design`.
+  - `marketplace` + `codex` — `codex plugin marketplace upgrade cathrynlavery-diagram-design`,
     then start a new session.
   - `marketplace` + `cowork` — updates sync from the organization's private
     mirror when a plugin version-bump PR merges to its default branch.
