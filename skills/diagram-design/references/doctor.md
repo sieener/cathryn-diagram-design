@@ -95,8 +95,8 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
 
 3. Host profile and install channel
 - Report the resolved host profile and install channel with their evidence.
-- Print the matching update/reinstall recipe (all cited from the README Install
-  section):
+- Print the matching update/reinstall recipe (this fork's install names; the README
+  Install section shows upstream's):
   - `marketplace` + `claude-code` — enable auto-update via `/plugin` →
     **Marketplaces** → **cathrynlavery-diagram-design**, run `/reload-plugins` when prompted;
     reinstall with `/plugin install cathrynlavery-diagram-design@cathrynlavery-diagram-design`.
