@@ -2,11 +2,11 @@
 
 - Upstream: https://github.com/cathrynlavery/diagram-design
 - Base: `main` at `f2013f5efdaedc65706aaf4fecedce7687c1223e` (upstream 2.6.262)
-- Fork: https://github.com/sieener/cathryn-diagram-design, branch `fork/sieener`
+- Fork: https://github.com/sieener/cathrynlavery-diagram-design, branch `fork/sieener`
 
 ## Versions and tags
 
-Version is the upstream version plus `-sieener.N`: `2.6.262-sieener.2`. Keep it equal in `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `.qoder-plugin/plugin.json` and `.factory-plugin/plugin.json`. Tags: `v<version>` and `cathryn-diagram-design--v<version>` (the installer fetches the second).
+Version is the upstream version plus `-sieener.N`: `2.6.262-sieener.3`. Keep it equal in `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `.qoder-plugin/plugin.json` and `.factory-plugin/plugin.json`. Tags: `v<version>` and `cathrynlavery-diagram-design--v<version>` (the installer fetches the second).
 
 ## Local edits, to re-apply after a sync
 

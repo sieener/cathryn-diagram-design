@@ -1,8 +1,8 @@
 {
-  "name": "cathryn-diagram-design",
+  "name": "cathrynlavery-diagram-design",
   "plugins": [
     {
-      "name": "cathryn-diagram-design",
+      "name": "cathrynlavery-diagram-design",
       "source": "./"
     }
   ]
