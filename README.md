@@ -17,7 +17,7 @@
 
 <a href="https://trendshift.io/repositories/26141" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/26141" alt="cathrynlavery/diagram-design on Trendshift" width="250" height="55"/></a>
 
-> **Fork note (sieener).** This is a fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) packaged to run in Claude Code, Codex, Pi and Antigravity through the ai-dotfiles installer. What differs from upstream: no `commands/` (every job is reached by asking the skill); `SKILL.md` is under 24,000 bytes with the detail moved to `references/`; a brand is never written into the install, only to `~/.diagram-design/` (project marker, then personal default `~/.diagram-design/default-profile`, then the shipped style guide); a shorter description that sends diagrams traced from code to the `archify` skill; a `package.json` and an Antigravity manifest. Base commit, version scheme and every local edit: [FORK.md](FORK.md).
+> **Fork note (sieener).** This is a fork of [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) packaged to run in Claude Code, Codex, Pi and Antigravity through [agent-setup](https://github.com/jasonsie/agent-setup). What differs from upstream: no `commands/` (every job is reached by asking the skill); `SKILL.md` is under 24,000 bytes with the detail moved to `references/`; a brand is never written into the install, only to `~/.diagram-design/` (project marker, then personal default `~/.diagram-design/default-profile`, then the shipped style guide); a shorter description that sends diagrams traced from code to the `archify` skill; a `package.json` and an Antigravity manifest. Base commit, version scheme and every local edit: [FORK.md](FORK.md).
 >
 > | Feature | Claude Code | Codex | Pi | Antigravity |
 > |---|---|---|---|---|
@@ -27,7 +27,7 @@
 > | Hooks | none shipped | none shipped | none shipped | none shipped |
 > | PNG and PDF export | needs Playwright, skipped when missing | same | same | same |
 >
-> The ai-dotfiles installer carries skills only: it places no MCP servers, hooks or `prompts/`.
+> agent-setup carries skills only: it places no MCP servers, hooks or `prompts/`.
 
 **[Website](https://diagramdesign.dev) · [Gallery](https://cathrynlavery.github.io/diagram-design/) · [Changelog](CHANGELOG.md)**
 
@@ -663,7 +663,7 @@ diagram-design/
 ├── .factory-plugin/                  # Factory Droid marketplace + plugin manifest
 ├── .qoder-plugin/                    # Qoder native plugin manifest
 ├── FORK.md                           # sieener fork: base, version scheme, local edits
-├── package.json                      # version for the ai-dotfiles installer; `files` list
+├── package.json                      # version for npm and Pi; `files` list
 ├── .antigravity-plugin/              # Antigravity native plugin manifest
 ├── action.yml                        # reusable GitHub Action: check committed diagrams
 ├── prompts/
